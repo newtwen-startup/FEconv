@@ -447,7 +447,7 @@ do i=1,size(piece2save,1)
         tnvpc = tnvpc + pc%el(j)%nel*lnv
       endif
       ! Build vtk cell types array
-      call set(celltypes, [(pmh2vtkcelltype(tp), k=nel,nel+pc%el(j)%nel)] , [(k, k = nel+1,nel+pc%el(j)%nel)], fit=.false.)
+      call set(celltypes, [(pmh2vtkcelltype(tp), k=nel+1,nel+pc%el(j)%nel)] , [(k, k = nel+1,nel+pc%el(j)%nel)], fit=.false.)
       if(FEDB(tp)%tdim == maxtopdim) then !subdomain references
         call set(el_ref, [(pc%el(j)%ref(k), k=1,pc%el(j)%nel)] , [(k, k = nel+1,nel+pc%el(j)%nel)], fit=.false.)
       elseif(FEDB(tp)%tdim == 2) then     !face references
